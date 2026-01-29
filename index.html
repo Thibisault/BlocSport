@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <title>Blocs d’entraînement</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f172a;
+      --card:#111c33;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --accent:#22c55e;
+      --danger:#ef4444;
+      --warn:#f59e0b;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 0%, rgba(34,197,94,.16), transparent 55%),
+                  radial-gradient(1000px 700px at 90% 10%, rgba(59,130,246,.14), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 14px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .title{
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .title h1{margin:0; font-size:18px; letter-spacing:.2px}
+    .title small{color:var(--muted)}
+    .pill{
+      padding:6px 10px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size:12px;
+      display:flex; gap:8px; align-items:center;
+      white-space:nowrap;
+    }
+
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .tabbtn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .tabbtn[aria-selected="true"]{
+      background: rgba(34,197,94,.14);
+      border-color: rgba(34,197,94,.35);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:12px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .panel{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panelHead{
+      padding:14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,.16);
+    }
+    .panelHead h2{margin:0; font-size:14px; letter-spacing:.3px; text-transform:uppercase; color:var(--muted)}
+    .panelBody{padding:14px; display:flex; flex-direction:column; gap:12px}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .row > *{flex:1}
+    .row .tight{flex:0 0 auto}
+
+    input, select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height:88px; resize:vertical}
+    label{font-size:12px; color:var(--muted)}
+    .hint{font-size:12px; color:var(--muted); line-height:1.35}
+    .btn{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:700;
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:8px;
+    }
+    .btn:hover{background: rgba(255,255,255,.09)}
+    .btn.primary{
+      background: rgba(34,197,94,.20);
+      border-color: rgba(34,197,94,.35);
+    }
+    .btn.primary:hover{background: rgba(34,197,94,.26)}
+    .btn.danger{
+      background: rgba(239,68,68,.18);
+      border-color: rgba(239,68,68,.35);
+    }
+    .btn.warn{
+      background: rgba(245,158,11,.16);
+      border-color: rgba(245,158,11,.35);
+    }
+    .btn:disabled{
+      opacity:.5; cursor:not-allowed;
+    }
+
+    .list{
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .card{
+      background: rgba(0,0,0,.18);
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .cardTop{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+    .cardTitle{
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .cardTitle b{font-size:14px}
+    .cardTitle small{color:var(--muted)}
+    .chip{
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius:999px;
+      padding:4px 8px;
+      white-space:nowrap;
+    }
+    .exerciseLine{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .exerciseLine b{font-size:13px}
+    .exerciseLine small{color:var(--muted)}
+    .actions{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+    .mini{
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    /* Timer */
+    .timerBig{
+      display:flex; flex-direction:column; gap:10px;
+      align-items:flex-start;
+    }
+    .now{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      border-radius: 16px;
+      padding:14px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .nowTop{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+    .nowTop b{font-size:16px}
+    .muted{color:var(--muted)}
+    .time{
+      font-size:46px;
+      font-weight:900;
+      letter-spacing: .5px;
+      line-height:1;
+    }
+    .bar{
+      width:100%;
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background: rgba(34,197,94,.75);
+      border-radius:999px;
+      transition: width .25s linear;
+    }
+    details summary{
+      cursor:pointer;
+      color:var(--muted);
+      font-weight:700;
+      user-select:none;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:16px;
+      background: rgba(17,24,39,.92);
+      border:1px solid var(--border);
+      padding:10px 12px;
+      border-radius:12px;
+      color:var(--text);
+      box-shadow: var(--shadow);
+      max-width: 92vw;
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Blocs d’entraînement</h1>
+        <small>Blocs → exercices → timer + annonce vocale</small>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Navigation">
+        <button class="tabbtn" id="tab-programmes" role="tab" aria-selected="true">Programmes</button>
+        <button class="tabbtn" id="tab-timer" role="tab" aria-selected="false">Timer</button>
+        <button class="tabbtn" id="tab-reglages" role="tab" aria-selected="false">Réglages</button>
+      </div>
+      <div class="pill" id="installState">📲 PWA: <span id="pwaStatus">prête</span></div>
+    </header>
+
+    <!-- PROGRAMMES -->
+    <section class="grid" id="view-programmes">
+      <div class="panel">
+        <div class="panelHead">
+          <h2>Blocs</h2>
+          <div class="actions">
+            <button class="btn mini primary" id="btnAddBlock">＋ Ajouter un bloc</button>
+            <button class="btn mini" id="btnExport">⬇ Export</button>
+            <button class="btn mini" id="btnImport">⬆ Import</button>
+            <input type="file" id="fileImport" accept="application/json" style="display:none" />
+          </div>
+        </div>
+        <div class="panelBody">
+          <div class="hint">
+            Astuce : sur mobile, l’annonce vocale marche mieux si tu as déjà cliqué une fois dans la page (ce que “Start” fait).
+          </div>
+          <div class="list" id="blocksList"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelHead">
+          <h2>Édition</h2>
+          <span class="chip" id="editBadge">Aucun bloc sélectionné</span>
+        </div>
+        <div class="panelBody">
+          <div id="editEmpty" class="hint">Sélectionne un bloc à gauche pour le modifier.</div>
+
+          <div id="editForm" style="display:none">
+            <div class="row">
+              <div>
+                <label>Nom du bloc</label>
+                <input id="blockName" placeholder="Ex: Bloc 1 — Mobilité" />
+              </div>
+              <div class="tight">
+                <label>&nbsp;</label>
+                <button class="btn danger" id="btnDeleteBlock">🗑 Supprimer</button>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="tight">
+                <button class="btn primary" id="btnAddExercise">＋ Ajouter un exercice</button>
+              </div>
+              <div class="tight">
+                <button class="btn" id="btnDuplicateBlock">⧉ Dupliquer</button>
+              </div>
+              <div class="tight">
+                <button class="btn warn" id="btnSelectForTimer">▶ Utiliser dans le timer</button>
+              </div>
+            </div>
+
+            <div class="list" id="exercisesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMER -->
+    <section class="grid" id="view-timer" style="display:none">
+      <div class="panel">
+        <div class="panelHead">
+          <h2>Choix du bloc</h2>
+          <span class="chip" id="timerBlockChip">Aucun</span>
+        </div>
+        <div class="panelBody">
+          <div class="row">
+            <div>
+              <label>Bloc à lancer</label>
+              <select id="timerBlockSelect"></select>
+            </div>
+            <div class="tight">
+              <label>&nbsp;</label>
+              <button class="btn" id="btnLoadBlock">Charger</button>
+            </div>
+          </div>
+
+          <div class="hint">
+            Tu peux <b>Pause</b>, <b>Suivant</b>, <b>Précédent</b>. Les annonces vocales suivent.
+          </div>
+
+          <div class="card">
+            <div class="cardTop">
+              <div class="cardTitle">
+                <b>Liste du bloc</b>
+                <small id="timerListInfo">—</small>
+              </div>
+              <span class="chip" id="timerTotal">Total: 00:00</span>
+            </div>
+            <div class="list" id="timerExerciseList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelHead">
+          <h2>Lecture</h2>
+          <span class="chip" id="runStateChip">Prêt</span>
+        </div>
+        <div class="panelBody">
+          <div class="timerBig">
+            <div class="now">
+              <div class="nowTop">
+                <div>
+                  <b id="nowName">—</b><div class="muted" id="nowMeta">Choisis un bloc</div>
+                </div>
+                <span class="chip" id="nowIdx">0/0</span>
+              </div>
+
+              <div class="time" id="nowTime">00:00</div>
+
+              <div class="bar"><div id="barFill"></div></div>
+
+              <details id="nowNotesWrap">
+                <summary>Détails / notes</summary>
+                <div class="hint" id="nowNotes" style="margin-top:8px; white-space:pre-wrap"></div>
+              </details>
+            </div>
+
+            <div class="row">
+              <button class="btn primary" id="btnStart">▶ Start</button>
+              <button class="btn" id="btnPause" disabled>⏸ Pause</button>
+              <button class="btn" id="btnResume" disabled>⏵ Reprendre</button>
+              <button class="btn warn" id="btnNext" disabled>⏭ Suivant</button>
+              <button class="btn" id="btnPrev" disabled>⏮ Précédent</button>
+              <button class="btn danger" id="btnStop" disabled>⏹ Stop</button>
+            </div>
+
+            <div class="hint" id="speechHint"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGLAGES -->
+    <section class="grid" id="view-reglages" style="display:none">
+      <div class="panel">
+        <div class="panelHead">
+          <h2>Voix</h2>
+          <span class="chip">Web Speech</span>
+        </div>
+        <div class="panelBody">
+          <div class="row">
+            <div class="tight">
+              <label>Annonce vocale</label><br />
+              <button class="btn" id="btnToggleSpeech">🔊 Activée</button>
+            </div>
+            <div>
+              <label>Voix (si dispo sur ton appareil)</label>
+              <select id="voiceSelect"></select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Vitesse (rate)</label>
+              <input id="rate" type="range" min="0.8" max="1.3" step="0.05" />
+              <div class="hint">0.8 = lent, 1.0 = normal, 1.3 = rapide</div>
+            </div>
+            <div>
+              <label>Hauteur (pitch)</label>
+              <input id="pitch" type="range" min="0.8" max="1.2" step="0.05" />
+              <div class="hint">1.0 = neutre</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Vibration à chaque exercice (si supportée)</label><br />
+              <button class="btn" id="btnToggleVibrate">📳 Activée</button>
+            </div>
+            <div class="tight">
+              <label>&nbsp;</label><br />
+              <button class="btn warn" id="btnTestVoice">🧪 Tester la voix</button>
+            </div>
+          </div>
+
+          <div class="hint" id="voiceDebug"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelHead">
+          <h2>Données</h2>
+          <span class="chip">LocalStorage</span>
+        </div>
+        <div class="panelBody">
+          <button class="btn danger" id="btnReset">♻ Réinitialiser (modèle de base)</button>
+          <div class="hint">
+            Réinitialiser remet les 4 blocs par défaut (ceux fournis) et écrase tes changements.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---------- Utils ----------
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const uid = () => Math.random().toString(16).slice(2) + "-" + Date.now().toString(16);
+
+    const formatTime = (sec) => {
+      sec = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    };
+
+    const sumDurations = (exs) => exs.reduce((a,e) => a + (Number(e.durationSec) || 0), 0);
+
+    const toast = (msg) => {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(toast._to);
+      toast._to = setTimeout(() => t.style.display = "none", 2200);
+    };
+
+    // ---------- Default data (tes 4 blocs) ----------
+    // Notes = ton texte, gardé en “résumé pratique”. Tu peux l’éditer dans l’app.
+    const DEFAULT_DATA = {
+      version: 1,
+      blocks: [
+        {
+          id: uid(),
+          name: "Bloc 1 : Mobilité et mise en train (10 min)",
+          exercises: [
+            {
+              id: uid(),
+              name: "Corde à sauter – échauffement progressif",
+              durationSec: 180,
+              notes:
+`But : monter la température, réveiller chevilles/mollets, préparer le souffle.
+• Petits sauts bas, épaules relâchées, coudes proches du corps.
+• Tourne la corde avec les poignets.
+• 1ère minute tranquille puis accélère un peu.
+Erreurs : sauts trop hauts, épaules qui montent, talons qui claquent fort.`
+            },
+            {
+              id: uid(),
+              name: "Goblet Squat (kettlebell) – descente lente",
+              durationSec: 180,
+              notes:
+`But : mobilité hanches/chevilles + force jambes.
+• KB contre le torse, coudes vers le bas, pieds largeur épaules.
+• Descends en 3s, pause 1s en bas, remonte propre.
+Erreurs : talons qui décollent, dos arrondi, genoux qui rentrent.`
+            },
+            {
+              id: uid(),
+              name: "Kettlebell Halos – autour de la tête",
+              durationSec: 120,
+              notes:
+`But : épaules + haut du dos + contrôle.
+• Tour lentement autour de la tête, buste gainé.
+• 5–8 rotations, puis inverse.
+Erreurs : aller trop vite, cambrer, cogner la tête.`
+            },
+            {
+              id: uid(),
+              name: "Corde – montées de genoux légères",
+              durationSec: 120,
+              notes:
+`But : cardio + coordination sans sprint.
+• Montées modérées, respiration régulière.
+Option : “boxer step” tranquille si tibias/mollets sensibles.`
+            },
+          ],
+        },
+
+        {
+          id: uid(),
+          name: "Bloc 2 : Puissance et chaîne postérieure (10 min)",
+          exercises: [
+            // Swings 45s/15s x4 = 8 étapes
+            { id: uid(), name: "Swings – effort", durationSec: 45, notes:
+`But : explosivité hanches + fessiers/ischios + cardio.
+Cues : “fesses en arrière” → “claque les hanches” → “serre les fessiers”.` },
+            { id: uid(), name: "Repos", durationSec: 15, notes: "Respire, secoue les bras, reste propre." },
+            { id: uid(), name: "Swings – effort", durationSec: 45, notes: "" },
+            { id: uid(), name: "Repos", durationSec: 15, notes: "" },
+            { id: uid(), name: "Swings – effort", durationSec: 45, notes: "" },
+            { id: uid(), name: "Repos", durationSec: 15, notes: "" },
+            { id: uid(), name: "Swings – effort", durationSec: 45, notes: "" },
+            { id: uid(), name: "Repos", durationSec: 15, notes: "" },
+
+            { id: uid(), name: "Corde – rythme soutenu", durationSec: 120, notes:
+`But : garder le cœur haut sans casser la technique.
+Option : 20s soutenu / 10s facile en boucle.` },
+
+            { id: uid(), name: "Romanian Deadlift (semi-tendues)", durationSec: 120, notes:
+`But : ischios/fessiers + dos “propre”.
+• KB proche du corps, genoux légèrement fléchis.
+• Hanches en arrière, dos neutre, remonte en poussant les hanches.` },
+
+            { id: uid(), name: "Corde – pas de boxe / alterné", durationSec: 120, notes:
+`But : récup active + coordination.
+• Petits pas alternés, très fluide.
+• “Léger comme un chat”.` },
+          ],
+        },
+
+        {
+          id: uid(),
+          name: "Bloc 3 : Force + gainage (10 min)",
+          exercises: [
+            { id: uid(), name: "Kettlebell Clean & Press", durationSec: 180, notes:
+`But : force épaules/triceps + gainage.
+Clean : la KB roule, ne claque pas l’avant-bras.
+Press : fesses + abdos serrés, côtes rentrées.` },
+            { id: uid(), name: "Row kettlebell buste penché", durationSec: 180, notes:
+`But : dos (lats/omoplates).
+• Tire le coude vers la hanche, pause 1s en haut.
+Erreurs : dos arrondi, à-coups.` },
+
+            // Planche 30/30 x2 = 4 étapes
+            { id: uid(), name: "Planche KB Drag – travail", durationSec: 30, notes:
+`But : anti-rotation.
+• Bassin stable, pas de “danse des hanches”.
+Option : genoux au sol.` },
+            { id: uid(), name: "Repos", durationSec: 30, notes: "" },
+            { id: uid(), name: "Planche KB Drag – travail", durationSec: 30, notes: "" },
+            { id: uid(), name: "Repos", durationSec: 30, notes: "" },
+
+            { id: uid(), name: "Corde – récupération active", durationSec: 120, notes:
+`But : redescendre juste ce qu’il faut avant le HIIT.
+• Rythme modéré, respiration qui revient.` },
+          ],
+        },
+
+        {
+          id: uid(),
+          name: "Bloc 4 : Intensité métabolique (HIIT) (10 min)",
+          exercises: [
+            // Thrusters 30/30 x3 = 6 étapes
+            { id: uid(), name: "Thrusters – effort", durationSec: 30, notes:
+`But : full body + cardio.
+Astuce : si ça se dégrade, fais “squat + press séparés”.` },
+            { id: uid(), name: "Repos", durationSec: 30, notes: "" },
+            { id: uid(), name: "Thrusters – effort", durationSec: 30, notes: "" },
+            { id: uid(), name: "Repos", durationSec: 30, notes: "" },
+            { id: uid(), name: "Thrusters – effort", durationSec: 30, notes: "" },
+            { id: uid(), name: "Repos", durationSec: 30, notes: "" },
+
+            // Corde vitesse 20/10 x4 = 8 étapes
+            { id: uid(), name: "Corde – vite", durationSec: 20, notes: "Cadence, pas sauts hauts." },
+            { id: uid(), name: "Corde – doux", durationSec: 10, notes: "Respiration." },
+            { id: uid(), name: "Corde – vite", durationSec: 20, notes: "" },
+            { id: uid(), name: "Corde – doux", durationSec: 10, notes: "" },
+            { id: uid(), name: "Corde – vite", durationSec: 20, notes: "" },
+            { id: uid(), name: "Corde – doux", durationSec: 10, notes: "" },
+            { id: uid(), name: "Corde – vite", durationSec: 20, notes: "" },
+            { id: uid(), name: "Corde – doux", durationSec: 10, notes: "" },
+
+            // Lunges 40/20 x3 = 6 étapes
+            { id: uid(), name: "Goblet Lunges – effort", durationSec: 40, notes:
+`But : jambes + stabilité + cardio.
+• Grand pas, descente verticale, remonte propre.` },
+            { id: uid(), name: "Repos", durationSec: 20, notes: "" },
+            { id: uid(), name: "Goblet Lunges – effort", durationSec: 40, notes: "" },
+            { id: uid(), name: "Repos", durationSec: 20, notes: "" },
+            { id: uid(), name: "Goblet Lunges – effort", durationSec: 40, notes: "" },
+            { id: uid(), name: "Repos", durationSec: 20, notes: "" },
+
+            { id: uid(), name: "Corde lente + respiration", durationSec: 120, notes:
+`But : redescendre le rythme.
+• Corde tranquille + longues expirations.` },
+          ],
+        },
+      ],
+    };
+
+    // ---------- Storage ----------
+    const STORAGE_KEY = "bloc_timer_data_v1";
+    const SETTINGS_KEY = "bloc_timer_settings_v1";
+
+    const loadData = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        if(!parsed || !Array.isArray(parsed.blocks)) return structuredClone(DEFAULT_DATA);
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    };
+
+    const saveData = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+
+    const loadSettings = () => {
+      const s = {
+        speechEnabled: true,
+        voiceURI: "",
+        rate: 1.0,
+        pitch: 1.0,
+        vibrate: true,
+      };
+      try{
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if(!raw) return s;
+        return {...s, ...JSON.parse(raw)};
+      }catch{
+        return s;
+      }
+    };
+    const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+
+    // ---------- App state ----------
+    const state = {
+      data: loadData(),
+      settings: loadSettings(),
+      selectedBlockId: null,
+      timerBlockId: null,
+
+      // runtime timer
+      run: {
+        status: "idle", // idle|running|paused|done
+        blockId: null,
+        seq: [],
+        idx: 0,
+        remaining: 0,
+        duration: 0,
+        endAt: 0,
+        interval: null,
+      },
+      voices: [],
+    };
+
+    // ---------- Tabs ----------
+    const setTab = (name) => {
+      const views = {
+        programmes: $("#view-programmes"),
+        timer: $("#view-timer"),
+        reglages: $("#view-reglages"),
+      };
+      for(const k of Object.keys(views)){
+        views[k].style.display = (k === name) ? "block" : "none";
+      }
+      $("#tab-programmes").setAttribute("aria-selected", name==="programmes");
+      $("#tab-timer").setAttribute("aria-selected", name==="timer");
+      $("#tab-reglages").setAttribute("aria-selected", name==="reglages");
+    };
+    $("#tab-programmes").addEventListener("click", () => setTab("programmes"));
+    $("#tab-timer").addEventListener("click", () => setTab("timer"));
+    $("#tab-reglages").addEventListener("click", () => setTab("reglages"));
+
+    // ---------- Speech ----------
+    const pickFrenchVoice = () => {
+      const voices = state.voices;
+      if(!voices.length) return null;
+
+      // if user chose one
+      if(state.settings.voiceURI){
+        const v = voices.find(x => x.voiceURI === state.settings.voiceURI);
+        if(v) return v;
+      }
+
+      // prefer fr-FR
+      let fr = voices.filter(v => (v.lang || "").toLowerCase().startsWith("fr"));
+      if(!fr.length) return voices[0];
+
+      // prefer fr-FR specifically
+      const frFR = fr.find(v => (v.lang || "").toLowerCase() === "fr-fr");
+      if(frFR) return frFR;
+
+      // else first french
+      return fr[0];
+    };
+
+    const speak = (text) => {
+      if(!("speechSynthesis" in window)) return;
+      if(!state.settings.speechEnabled) return;
+
+      // cancel any previous speech to avoid stacking
+      try{ window.speechSynthesis.cancel(); }catch{}
+
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickFrenchVoice();
+      if(v) u.voice = v;
+      u.lang = (v && v.lang) ? v.lang : "fr-FR";
+      u.rate = Number(state.settings.rate) || 1.0;
+      u.pitch = Number(state.settings.pitch) || 1.0;
+      window.speechSynthesis.speak(u);
+    };
+
+    const vibrate = (ms=120) => {
+      if(!state.settings.vibrate) return;
+      if("vibrate" in navigator) {
+        try{ navigator.vibrate(ms); }catch{}
+      }
+    };
+
+    const refreshVoices = () => {
+      if(!("speechSynthesis" in window)) return;
+      state.voices = window.speechSynthesis.getVoices() || [];
+      renderVoiceSelect();
+    };
+
+    const renderVoiceSelect = () => {
+      const sel = $("#voiceSelect");
+      sel.innerHTML = "";
+
+      const supported = ("speechSynthesis" in window);
+      if(!supported){
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Voix non supportées sur ce navigateur";
+        sel.appendChild(opt);
+        sel.disabled = true;
+        $("#speechHint").textContent = "Annonce vocale indisponible ici.";
+        $("#voiceDebug").textContent = "Ce navigateur ne supporte pas Web Speech.";
+        return;
+      }
+
+      sel.disabled = false;
+
+      const voices = state.voices;
+      if(!voices.length){
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Chargement des voix…";
+        sel.appendChild(opt);
+        $("#voiceDebug").textContent = "Les voix n’ont pas encore été chargées. (Ça arrive parfois sur mobile.)";
+        return;
+      }
+
+      const french = voices.filter(v => (v.lang||"").toLowerCase().startsWith("fr"));
+      const list = french.length ? french : voices;
+
+      for(const v of list){
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} — ${v.lang}${v.default ? " (défaut)" : ""}`;
+        sel.appendChild(opt);
+      }
+
+      const chosen = pickFrenchVoice();
+      if(chosen) sel.value = chosen.voiceURI;
+
+      $("#voiceDebug").textContent =
+        french.length
+          ? `Voix FR détectées: ${french.length}.`
+          : `Aucune voix FR détectée : je prendrai la meilleure voix dispo.`;
+
+      $("#speechHint").textContent = french.length
+        ? "Annonce vocale OK (voix FR si ton téléphone en propose)."
+        : "Je peux parler, mais ton téléphone ne propose peut-être pas de voix FR.";
+    };
+
+    $("#voiceSelect").addEventListener("change", (e) => {
+      state.settings.voiceURI = e.target.value;
+      saveSettings();
+      toast("Voix enregistrée");
+    });
+
+    $("#btnToggleSpeech").addEventListener("click", () => {
+      state.settings.speechEnabled = !state.settings.speechEnabled;
+      saveSettings();
+      renderSettings();
+      toast(state.settings.speechEnabled ? "Annonce activée" : "Annonce coupée");
+    });
+
+    $("#btnToggleVibrate").addEventListener("click", () => {
+      state.settings.vibrate = !state.settings.vibrate;
+      saveSettings();
+      renderSettings();
+      toast(state.settings.vibrate ? "Vibration activée" : "Vibration coupée");
+    });
+
+    $("#rate").addEventListener("input", (e) => {
+      state.settings.rate = Number(e.target.value);
+      saveSettings();
+    });
+    $("#pitch").addEventListener("input", (e) => {
+      state.settings.pitch = Number(e.target.value);
+      saveSettings();
+    });
+
+    $("#btnTestVoice").addEventListener("click", () => {
+      speak("Test. Prochain exercice : corde à sauter.");
+      vibrate(90);
+    });
+
+    const renderSettings = () => {
+      $("#btnToggleSpeech").textContent = state.settings.speechEnabled ? "🔊 Activée" : "🔇 Coupée";
+      $("#btnToggleVibrate").textContent = state.settings.vibrate ? "📳 Activée" : "📴 Coupée";
+      $("#rate").value = state.settings.rate ?? 1.0;
+      $("#pitch").value = state.settings.pitch ?? 1.0;
+    };
+
+    // ---------- Rendering blocks ----------
+    const getBlock = (id) => state.data.blocks.find(b => b.id === id);
+
+    const renderBlocksList = () => {
+      const list = $("#blocksList");
+      list.innerHTML = "";
+
+      state.data.blocks.forEach((b, idx) => {
+        const total = sumDurations(b.exercises);
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <div class="cardTop">
+            <div class="cardTitle">
+              <b>${escapeHtml(b.name)}</b>
+              <small>${b.exercises.length} exercice(s) • ${formatTime(total)}</small>
+            </div>
+            <div class="actions">
+              <button class="btn mini ${state.selectedBlockId===b.id ? "primary" : ""}" data-act="select">Éditer</button>
+              <button class="btn mini warn" data-act="use">▶ Timer</button>
+            </div>
+          </div>
+          <div class="row">
+            <span class="chip">#${idx+1}</span>
+            <span class="chip">Durée: ${formatTime(total)}</span>
+          </div>
+        `;
+
+        card.querySelector('[data-act="select"]').addEventListener("click", () => {
+          state.selectedBlockId = b.id;
+          renderAll();
+        });
+        card.querySelector('[data-act="use"]').addEventListener("click", () => {
+          state.timerBlockId = b.id;
+          renderTimerSelect();
+          loadTimerBlock();
+          setTab("timer");
+          toast("Bloc chargé dans le timer");
+        });
+
+        list.appendChild(card);
+      });
+    };
+
+    const renderEditor = () => {
+      const badge = $("#editBadge");
+      const empty = $("#editEmpty");
+      const form = $("#editForm");
+
+      const b = state.selectedBlockId ? getBlock(state.selectedBlockId) : null;
+      if(!b){
+        badge.textContent = "Aucun bloc sélectionné";
+        empty.style.display = "block";
+        form.style.display = "none";
+        return;
+      }
+
+      badge.textContent = "Édition : " + b.name;
+      empty.style.display = "none";
+      form.style.display = "block";
+
+      $("#blockName").value = b.name;
+
+      $("#blockName").oninput = (e) => {
+        b.name = e.target.value;
+        saveData();
+        renderBlocksList();
+        renderTimerSelect();
+        renderTimerPane(); // refresh if same block is loaded
+      };
+
+      $("#btnDeleteBlock").onclick = () => {
+        if(state.run.status === "running" || state.run.status === "paused"){
+          toast("Stoppe le timer avant de supprimer un bloc.");
+          return;
+        }
+        if(!confirm("Supprimer ce bloc ?")) return;
+        state.data.blocks = state.data.blocks.filter(x => x.id !== b.id);
+        if(state.timerBlockId === b.id) state.timerBlockId = null;
+        state.selectedBlockId = null;
+        saveData();
+        renderAll();
+      };
+
+      $("#btnDuplicateBlock").onclick = () => {
+        const copy = structuredClone(b);
+        copy.id = uid();
+        copy.name = copy.name + " (copie)";
+        copy.exercises = copy.exercises.map(e => ({...e, id: uid()}));
+        state.data.blocks.push(copy);
+        saveData();
+        toast("Bloc dupliqué");
+        renderAll();
+      };
+
+      $("#btnSelectForTimer").onclick = () => {
+        state.timerBlockId = b.id;
+        renderTimerSelect();
+        loadTimerBlock();
+        setTab("timer");
+      };
+
+      renderExercisesList(b);
+    };
+
+    const renderExercisesList = (b) => {
+      const list = $("#exercisesList");
+      list.innerHTML = "";
+
+      b.exercises.forEach((ex, i) => {
+        const line = document.createElement("div");
+        line.className = "exerciseLine";
+
+        const left = document.createElement("div");
+        left.innerHTML = `
+          <b>${escapeHtml(ex.name)}</b><br/>
+          <small>${formatTime(ex.durationSec || 0)}</small>
+        `;
+
+        const right = document.createElement("div");
+        right.className = "actions";
+        right.innerHTML = `
+          <button class="btn mini" data-act="edit">✎</button>
+          <button class="btn mini" data-act="up">↑</button>
+          <button class="btn mini" data-act="down">↓</button>
+          <button class="btn mini danger" data-act="del">🗑</button>
+        `;
+
+        right.querySelector('[data-act="edit"]').addEventListener("click", () => openExerciseDialog(b, ex));
+        right.querySelector('[data-act="del"]').addEventListener("click", () => {
+          if(state.run.status === "running" || state.run.status === "paused"){
+            toast("Stoppe le timer avant d’éditer la liste.");
+            return;
+          }
+          b.exercises.splice(i, 1);
+          saveData();
+          renderEditor();
+          renderBlocksList();
+          renderTimerPane();
+        });
+        right.querySelector('[data-act="up"]').addEventListener("click", () => {
+          if(i===0) return;
+          [b.exercises[i-1], b.exercises[i]] = [b.exercises[i], b.exercises[i-1]];
+          saveData();
+          renderEditor();
+          renderBlocksList();
+          renderTimerPane();
+        });
+        right.querySelector('[data-act="down"]').addEventListener("click", () => {
+          if(i===b.exercises.length-1) return;
+          [b.exercises[i+1], b.exercises[i]] = [b.exercises[i], b.exercises[i+1]];
+          saveData();
+          renderEditor();
+          renderBlocksList();
+          renderTimerPane();
+        });
+
+        line.appendChild(left);
+        line.appendChild(right);
+        list.appendChild(line);
+      });
+    };
+
+    $("#btnAddBlock").addEventListener("click", () => {
+      if(state.run.status === "running" || state.run.status === "paused"){
+        toast("Stoppe le timer avant d’ajouter un bloc.");
+        return;
+      }
+      const b = { id: uid(), name: "Nouveau bloc", exercises: [] };
+      state.data.blocks.push(b);
+      state.selectedBlockId = b.id;
+      saveData();
+      renderAll();
+      toast("Bloc ajouté");
+    });
+
+    $("#btnAddExercise").addEventListener("click", () => {
+      const b = getBlock(state.selectedBlockId);
+      if(!b) return;
+      openExerciseDialog(b, null);
+    });
+
+    // Simple dialog via prompt-like modal (sans dépendances)
+    const openExerciseDialog = (block, ex) => {
+      if(state.run.status === "running" || state.run.status === "paused"){
+        toast("Stoppe le timer avant d’éditer.");
+        return;
+      }
+
+      const name = prompt("Nom de l’exercice :", ex ? ex.name : "");
+      if(name === null) return;
+
+      const mins = prompt("Durée en minutes (tu peux mettre 0) :", ex ? String(Math.floor((ex.durationSec||0)/60)) : "1");
+      if(mins === null) return;
+
+      const secs = prompt("Secondes (0–59) :", ex ? String((ex.durationSec||0)%60) : "0");
+      if(secs === null) return;
+
+      const m = Math.max(0, parseInt(mins, 10) || 0);
+      const s = Math.min(59, Math.max(0, parseInt(secs, 10) || 0));
+      const durationSec = m*60 + s;
+
+      const notes = prompt("Notes (optionnel) :", ex ? (ex.notes || "") : "");
+      if(notes === null) return;
+
+      if(ex){
+        ex.name = name.trim() || "Exercice";
+        ex.durationSec = durationSec;
+        ex.notes = notes;
+      }else{
+        block.exercises.push({
+          id: uid(),
+          name: name.trim() || "Exercice",
+          durationSec,
+          notes,
+        });
+      }
+      saveData();
+      renderEditor();
+      renderBlocksList();
+      renderTimerPane();
+    };
+
+    const escapeHtml = (s) =>
+      String(s ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+    // ---------- Import/Export ----------
+    $("#btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], {type:"application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "blocs-entrainement.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $("#btnImport").addEventListener("click", () => $("#fileImport").click());
+
+    $("#fileImport").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if(!f) return;
+      try{
+        const text = await f.text();
+        const json = JSON.parse(text);
+        if(!json || !Array.isArray(json.blocks)) throw new Error("Format invalide");
+        state.data = json;
+        saveData();
+        state.selectedBlockId = null;
+        state.timerBlockId = null;
+        resetRun();
+        renderAll();
+        toast("Import OK");
+      }catch(err){
+        toast("Import impossible (JSON invalide)");
+      }finally{
+        e.target.value = "";
+      }
+    });
+
+    $("#btnReset").addEventListener("click", () => {
+      if(!confirm("Réinitialiser et remettre le modèle de base ?")) return;
+      state.data = structuredClone(DEFAULT_DATA);
+      state.selectedBlockId = null;
+      state.timerBlockId = null;
+      resetRun();
+      saveData();
+      renderAll();
+      toast("Réinitialisé");
+    });
+
+    // ---------- Timer ----------
+    const resetRun = () => {
+      stopInterval();
+      state.run = {
+        status: "idle",
+        blockId: null,
+        seq: [],
+        idx: 0,
+        remaining: 0,
+        duration: 0,
+        endAt: 0,
+        interval: null,
+      };
+      renderRunPane();
+    };
+
+    const stopInterval = () => {
+      if(state.run.interval){
+        clearInterval(state.run.interval);
+        state.run.interval = null;
+      }
+    };
+
+    const loadTimerBlock = () => {
+      const id = state.timerBlockId || $("#timerBlockSelect").value || null;
+      if(!id){
+        toast("Choisis un bloc");
+        return;
+      }
+      state.timerBlockId = id;
+      const b = getBlock(id);
+      if(!b){
+        toast("Bloc introuvable");
+        return;
+      }
+
+      // Load sequence
+      state.run.blockId = b.id;
+      state.run.seq = structuredClone(b.exercises);
+      state.run.idx = 0;
+      state.run.status = "idle";
+
+      if(state.run.seq.length){
+        state.run.duration = Number(state.run.seq[0].durationSec)||0;
+        state.run.remaining = state.run.duration;
+      }else{
+        state.run.duration = 0;
+        state.run.remaining = 0;
+      }
+
+      renderTimerPane();
+      renderRunPane();
+      toast("Bloc prêt");
+    };
+
+    const renderTimerSelect = () => {
+      const sel = $("#timerBlockSelect");
+      sel.innerHTML = "";
+      state.data.blocks.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b.id;
+        opt.textContent = b.name;
+        sel.appendChild(opt);
+      });
+      if(state.timerBlockId) sel.value = state.timerBlockId;
+      else if(state.data.blocks[0]) {
+        sel.value = state.data.blocks[0].id;
+      }
+    };
+
+    const renderTimerPane = () => {
+      const b = state.timerBlockId ? getBlock(state.timerBlockId) : null;
+      $("#timerBlockChip").textContent = b ? b.name : "Aucun";
+
+      const list = $("#timerExerciseList");
+      list.innerHTML = "";
+      if(!b){
+        $("#timerListInfo").textContent = "—";
+        $("#timerTotal").textContent = "Total: 00:00";
+        return;
+      }
+
+      const total = sumDurations(b.exercises);
+      $("#timerTotal").textContent = "Total: " + formatTime(total);
+      $("#timerListInfo").textContent = `${b.exercises.length} exercice(s)`;
+
+      b.exercises.forEach((ex, i) => {
+        const item = document.createElement("div");
+        item.className = "exerciseLine";
+        item.innerHTML = `
+          <div>
+            <b>${escapeHtml(ex.name)}</b><br/>
+            <small>${formatTime(ex.durationSec||0)}</small>
+          </div>
+          <span class="chip">#${i+1}</span>
+        `;
+        list.appendChild(item);
+      });
+    };
+
+    const setButtons = () => {
+      const hasSeq = state.run.seq.length > 0;
+      const running = state.run.status === "running";
+      const paused = state.run.status === "paused";
+
+      $("#btnStart").disabled = !hasSeq || running || paused;
+      $("#btnPause").disabled = !running;
+      $("#btnResume").disabled = !paused;
+      $("#btnStop").disabled = !(running || paused);
+      $("#btnNext").disabled = !hasSeq || !(running || paused) || state.run.idx >= state.run.seq.length-1;
+      $("#btnPrev").disabled = !hasSeq || !(running || paused) || state.run.idx <= 0;
+    };
+
+    const startRun = () => {
+      if(!state.run.blockId){
+        // auto load selected
+        state.timerBlockId = $("#timerBlockSelect").value;
+        loadTimerBlock();
+      }
+      if(!state.run.seq.length){
+        toast("Ce bloc n’a pas d’exercices.");
+        return;
+      }
+
+      state.run.status = "running";
+      state.run.duration = Number(state.run.seq[state.run.idx].durationSec)||0;
+      state.run.remaining = state.run.duration;
+      state.run.endAt = Date.now() + state.run.remaining*1000;
+
+      announceCurrent(true);
+      tick();
+      stopInterval();
+      state.run.interval = setInterval(tick, 250);
+      renderRunPane();
+    };
+
+    const pauseRun = () => {
+      if(state.run.status !== "running") return;
+      tick(); // update remaining precisely
+      stopInterval();
+      state.run.status = "paused";
+      renderRunPane();
+      toast("Pause");
+    };
+
+    const resumeRun = () => {
+      if(state.run.status !== "paused") return;
+      state.run.status = "running";
+      state.run.endAt = Date.now() + state.run.remaining*1000;
+      stopInterval();
+      state.run.interval = setInterval(tick, 250);
+      renderRunPane();
+      toast("Reprise");
+    };
+
+    const stopRun = () => {
+      stopInterval();
+      state.run.status = "idle";
+      state.run.idx = 0;
+      if(state.run.seq.length){
+        state.run.duration = Number(state.run.seq[0].durationSec)||0;
+        state.run.remaining = state.run.duration;
+      }else{
+        state.run.duration = 0;
+        state.run.remaining = 0;
+      }
+      renderRunPane();
+      toast("Stop");
+    };
+
+    const nextExercise = () => {
+      if(state.run.idx >= state.run.seq.length-1) return;
+      state.run.idx++;
+      state.run.duration = Number(state.run.seq[state.run.idx].durationSec)||0;
+      state.run.remaining = state.run.duration;
+      state.run.endAt = Date.now() + state.run.remaining*1000;
+      announceCurrent(false);
+      renderRunPane();
+    };
+
+    const prevExercise = () => {
+      if(state.run.idx <= 0) return;
+      state.run.idx--;
+      state.run.duration = Number(state.run.seq[state.run.idx].durationSec)||0;
+      state.run.remaining = state.run.duration;
+      state.run.endAt = Date.now() + state.run.remaining*1000;
+      announceCurrent(false);
+      renderRunPane();
+    };
+
+    const announceCurrent = (isFirst) => {
+      const ex = state.run.seq[state.run.idx];
+      if(!ex) return;
+      const name = ex.name || "Exercice";
+      const prefix = isFirst ? "On commence. " : "Prochain exercice. ";
+      speak(prefix + name);
+      vibrate(110);
+    };
+
+    const finishRun = () => {
+      stopInterval();
+      state.run.status = "done";
+      speak("Fin du bloc. Bien joué.");
+      vibrate(200);
+      renderRunPane();
+      toast("Bloc terminé");
+    };
+
+    const tick = () => {
+      if(state.run.status !== "running") return;
+      const ms = state.run.endAt - Date.now();
+      const sec = Math.max(0, Math.ceil(ms / 1000));
+      state.run.remaining = sec;
+
+      if(sec <= 0){
+        if(state.run.idx >= state.run.seq.length-1){
+          finishRun();
+        }else{
+          state.run.idx++;
+          state.run.duration = Number(state.run.seq[state.run.idx].durationSec)||0;
+          state.run.remaining = state.run.duration;
+          state.run.endAt = Date.now() + state.run.remaining*1000;
+          announceCurrent(false);
+        }
+      }
+      renderRunPane(false);
+    };
+
+    const renderRunPane = (full=true) => {
+      const b = state.run.blockId ? getBlock(state.run.blockId) : null;
+
+      $("#runStateChip").textContent =
+        state.run.status === "running" ? "En cours"
+        : state.run.status === "paused" ? "Pause"
+        : state.run.status === "done" ? "Terminé"
+        : "Prêt";
+
+      const ex = state.run.seq[state.run.idx];
+
+      $("#nowIdx").textContent = `${state.run.seq.length ? (state.run.idx+1) : 0}/${state.run.seq.length}`;
+
+      $("#nowName").textContent = ex ? ex.name : "—";
+      const blockName = b ? b.name : "Aucun bloc";
+      const meta = ex ? `${blockName}` : "Choisis un bloc";
+      $("#nowMeta").textContent = meta;
+
+      $("#nowTime").textContent = formatTime(state.run.remaining || 0);
+
+      // progress
+      const dur = Math.max(1, state.run.duration || 1);
+      const pct = ex ? (100 * (1 - (state.run.remaining||0)/dur)) : 0;
+      $("#barFill").style.width = `${Math.max(0, Math.min(100, pct))}%`;
+
+      // notes
+      const notes = ex?.notes || "";
+      $("#nowNotes").textContent = notes || "—";
+      $("#nowNotesWrap").open = !!notes; // open only if has notes
+      if(!notes) $("#nowNotesWrap").open = false;
+
+      setButtons();
+    };
+
+    $("#btnLoadBlock").addEventListener("click", () => {
+      if(state.run.status === "running" || state.run.status === "paused"){
+        toast("Stoppe le timer avant de recharger un autre bloc.");
+        return;
+      }
+      state.timerBlockId = $("#timerBlockSelect").value;
+      loadTimerBlock();
+    });
+
+    $("#btnStart").addEventListener("click", () => startRun());
+    $("#btnPause").addEventListener("click", () => pauseRun());
+    $("#btnResume").addEventListener("click", () => resumeRun());
+    $("#btnStop").addEventListener("click", () => stopRun());
+    $("#btnNext").addEventListener("click", () => nextExercise());
+    $("#btnPrev").addEventListener("click", () => prevExercise());
+
+    // ---------- PWA / SW ----------
+    const registerSW = async () => {
+      if(!("serviceWorker" in navigator)) return;
+      try{
+        await navigator.serviceWorker.register("./sw.js");
+      }catch(e){
+        // ignore
+      }
+    };
+
+    // ---------- Render all ----------
+    const renderAll = () => {
+      renderBlocksList();
+      renderEditor();
+      renderTimerSelect();
+      renderTimerPane();
+      renderSettings();
+      renderRunPane();
+    };
+
+    // ---------- Init ----------
+    window.addEventListener("load", async () => {
+      renderAll();
+
+      // Load voices
+      if("speechSynthesis" in window){
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+        // Some mobiles need a little delay
+        setTimeout(refreshVoices, 500);
+        setTimeout(refreshVoices, 1500);
+      }
+
+      // SW
+      registerSW();
+      $("#pwaStatus").textContent = "installable";
+    });
+
+    // Small helper to keep timer in sync when switching blocks from editor
+    const renderTimerPaneSafe = () => {
+      renderTimerSelect();
+      renderTimerPane();
+      renderRunPane();
+    };
+  </script>
+</body>
+</html>
